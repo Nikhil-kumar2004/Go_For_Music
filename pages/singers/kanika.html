@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <script src="../../components/js/loader.js"></script>
+  <script>
+    loadHead("../../components/html/head.html"); 
+  </script>
+  <link rel="stylesheet" href="../../components/css/common.css">
+</head>
+
+<body>
+
+  <body class="bg-kanika">
+    <div id="navbar"></div>
+    <div id="music-player-container"></div>
+  </body>
+
+  <!-- Scripts -->
+  <script>
+    loadComponent("navbar", "../../components/html/navbar.html");
+
+    loadComponent("music-player-container", "../../components/html/music-player.html", () => {
+      if (typeof initMusicPlayer === "function") {
+        initMusicPlayer(songsList); // from singer’s js
+      }
+    });
+  </script>
+
+  <!-- Common Player Logic -->
+  <script src="../../components/js/music-player.js"></script>
+  <!-- Singer specific songs list -->
+  <script src="../singers/kanika.js"></script>
+</body>
+</html>
